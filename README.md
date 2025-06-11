@@ -1,297 +1,243 @@
 
 
-## **Capstone Project: Task Management App**
-
-
-
-#### **Project Description**
-
-Build a small **Task Management App** using **TypeScript** where users can:
-1. **View a list of tasks**.
-2. **Add a new task**.
-3. **Mark a task as completed**.
-4. (Optional, based on YAGNI) **Filter tasks by status** (all, completed, pending).
-
-The project will enforce **SOLID**, **KISS**, **DRY**, and **YAGNI** principles to ensure clean, modular, and reusable code.
+### **Capstone Project: Library Book Tracker**
 
 ---
 
-### **Requirements**
+### **Project Description**
 
-#### Core Features:
-1. List all tasks.
-2. Allow users to add a task.
-3. Allow users to toggle a task's status (completed/incomplete).
-
-#### Optional Features:
-- Filter tasks based on their status (e.g., pending, completed).
-- Add animations or transitions for the task list (nice-to-have, not essential).
+This project focuses just on **books** with type-safe operations:
+1. **Add a Book.**
+2. **List Books.**
+3. **Update Book Status.**
+4. **Remove a Book.**
 
 ---
 
-### **Tech Stack**
+### **Typescript Concepts Covered**
 
-1. **Frontend Framework**: React with TypeScript.
-2. **Styling**: Your choice (TailwindCSS, plain CSS, or a CSS-in-JS library like Styled Components).
-3. **State Management**: React's built-in `useState` or `useReducer` for simplicity.
-
----
-
-### **Deliverables**
-
-By the end, you will:
-- Apply **SOLID principles** in frontend components.
-- Modularize using **DRY** logic and shared hooks or utility functions.
-- Avoid overengineering following **YAGNI.**
-- Keep the implementation minimal and clean following **KISS**.
+1. **Basic Types**: String, number, boolean, arrays.
+2. **Interfaces**: Model the structure of a book.
+3. **Enums**: Define book statuses (available, borrowed).
+4. **Classes**: Encapsulate operations inside a `Library` class.
+5. **Generics**: Make reusable utility functions.
+6. **Modules**: Organize the project into logical files.
 
 ---
 
-### **Steps to Implement the Task Management App**
+---
+
+### **Project Setup**
+
+#### Step 1: Initialize TypeScript Project
+```bash
+npm init -y
+npm install typescript --save-dev
+npx tsc --init
+```
 
 ---
 
-#### 1. **Project Setup**
-1. Initialize React with TypeScript:
-   ```bash
-   npx create-react-app task-manager --template typescript
-   cd task-manager
-   ```
-2. Install TailwindCSS (optional for styling):
-   ```bash
-   npm install tailwindcss postcss autoprefixer
-   npx tailwindcss init
-   ```
-3. Modify `tailwind.config.js` and import Tailwind in `index.css`.
-
----
-
-#### 2. **Project Structure**
-
-Organize the project as:
+#### Step 2: Project Structure
 
 ```plaintext
 src/
-├── components/            # Reusable components.
-│   ├── TaskList.tsx       # Renders a list of tasks.
-│   ├── TaskItem.tsx       # Renders a single task.
-│   ├── AddTaskForm.tsx    # A form to add a new task.
-│   └── FilterBar.tsx      # (Optional) Filters tasks by status.
-├── hooks/                 # Shared hooks.
-│   ├── useTasks.ts        # Custom hook for task-related logic.
-├── services/              # Utility functions (following DRY).
-│   ├── uuidGenerator.ts   # Generates unique task IDs.
-│   └── validateInput.ts   # Validates task input.
-├── types/                 # Shared types for TypeScript.
-│   ├── Task.ts
-├── App.tsx                # Main application component.
-└── index.tsx              # Entry point.
+├── enums/
+│   └── BookStatus.ts       // Enum for book availability
+├── models/
+│   └── Book.ts             // Interface for Book
+├── services/
+│   └── LibraryService.ts   // Class to manage library operations
+├── utils/
+│   └── generateId.ts       // Utility for generating IDs
+└── app.ts                  // Entry point
 ```
 
 ---
 
-#### 3. **Step-by-Step Implementation**
+### **Step-by-Step Implementation**
 
----
+#### Step 1: Enum for Book Status
 
-### **Step 1: Define the Data Model (TypeScript Interface)**
-
-Create a type for tasks in `src/types/Task.ts`:
-
+In `src/enums/BookStatus.ts`:
 ```typescript
-export interface Task {
-  id: string;
-  title: string;
-  completed: boolean;
+export enum BookStatus {
+  Available = "Available",
+  Borrowed = "Borrowed",
 }
 ```
 
 ---
 
-### **Step 2: Task Management State (KISS)**
+#### Step 2: Interface for Book
 
-For managing the tasks, use `useState` or `useReducer` in a custom hook (`src/hooks/useTasks.ts`):
-
+In `src/models/Book.ts`:
 ```typescript
-import { useState } from "react";
-import { Task } from "../types/Task";
+import { BookStatus } from "../enums/BookStatus";
 
-export const useTasks = () => {
-  const [tasks, setTasks] = useState<Task[]>([]);
+export interface Book {
+  id: string;         // Unique book ID
+  title: string;      // Title of the book
+  author: string;     // Author name
+  status: BookStatus; // Status of the book (available/borrowed)
+}
+```
 
-  const addTask = (title: string) => {
-    const newTask: Task = {
-      id: crypto.randomUUID(), // Generates a unique ID.
+---
+
+#### Step 3: Utility for Generating IDs
+
+In `src/utils/generateId.ts`:
+```typescript
+export const generateId = (): string => crypto.randomUUID();
+```
+
+---
+
+#### Step 4: Library Service Class
+
+In `src/services/LibraryService.ts`:
+```typescript
+import { Book } from "../models/Book";
+import { BookStatus } from "../enums/BookStatus";
+
+export class LibraryService {
+  private books: Book[] = []; // Book storage
+
+  // Add a New Book
+  addBook(title: string, author: string): string {
+    const newBook: Book = {
+      id: crypto.randomUUID(),
       title,
-      completed: false,
+      author,
+      status: BookStatus.Available,
     };
-    setTasks((prev) => [...prev, newTask]);
-  };
+    this.books.push(newBook);
+    console.log(`Added book: ${newBook.title}`);
+    return newBook.id; // Return ID
+  }
 
-  const toggleTask = (id: string) => {
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === id ? { ...task, completed: !task.completed } : task
-      )
+  // List All Books
+  listBooks(): void {
+    console.log("All Books:");
+    this.books.forEach((book) =>
+      console.log(`ID: ${book.id}, Title: ${book.title}, Status: ${book.status}`)
     );
-  };
+  }
 
-  const removeTask = (id: string) => {
-    setTasks((prev) => prev.filter((task) => task.id !== id));
-  };
-
-  return { tasks, addTask, toggleTask, removeTask };
-};
-```
-
----
-
-### **Step 3: Build Components (SOLID)**
-
----
-
-#### 3.1 **TaskList Component**
-Responsible for rendering a list of `TaskItem` components. Follows **Single Responsibility** by delegating individual task rendering to `TaskItem`.
-
-`src/components/TaskList.tsx`:
-```typescript
-import React from "react";
-import { Task } from "../types/Task";
-import TaskItem from "./TaskItem";
-
-interface TaskListProps {
-  tasks: Task[];
-  toggleTask: (id: string) => void;
-}
-
-const TaskList: React.FC<TaskListProps> = ({ tasks, toggleTask }) => {
-  return (
-    <div>
-      {tasks.map((task) => (
-        <TaskItem key={task.id} task={task} toggleTask={toggleTask} />
-      ))}
-    </div>
-  );
-};
-
-export default TaskList;
-```
-
----
-
-#### 3.2 **TaskItem Component**
-Handles the rendering of a single task and its `toggle` functionality. Keeps UI logic isolated.
-
-`src/components/TaskItem.tsx`:
-```typescript
-import React from "react";
-import { Task } from "../types/Task";
-
-interface TaskItemProps {
-  task: Task;
-  toggleTask: (id: string) => void;
-}
-
-const TaskItem: React.FC<TaskItemProps> = ({ task, toggleTask }) => {
-  return (
-    <div className="flex items-center space-x-4">
-      <input
-        type="checkbox"
-        checked={task.completed}
-        onChange={() => toggleTask(task.id)}
-      />
-      <span className={task.completed ? "line-through" : ""}>{task.title}</span>
-    </div>
-  );
-};
-
-export default TaskItem;
-```
-
----
-
-#### 3.3 **AddTaskForm Component**
-Handles the logic for adding a new task. Keeps UI isolated.
-
-`src/components/AddTaskForm.tsx`:
-```typescript
-import React, { useState } from "react";
-
-interface AddTaskFormProps {
-  addTask: (title: string) => void;
-}
-
-const AddTaskForm: React.FC<AddTaskFormProps> = ({ addTask }) => {
-  const [title, setTitle] = useState("");
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (title.trim()) {
-      addTask(title);
-      setTitle(""); // Clear input after adding a task.
+  // Update Book Status
+  updateStatus(bookId: string, status: BookStatus): void {
+    const book = this.books.find((b) => b.id === bookId);
+    if (!book) {
+      console.log(`Book with ID ${bookId} not found.`);
+      return;
     }
-  };
+    book.status = status;
+    console.log(`Updated book "${book.title}" to status: ${status}`);
+  }
 
-  return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        placeholder="Enter task title"
-      />
-      <button type="submit">Add Task</button>
-    </form>
-  );
-};
+  // Remove a Book
+  removeBook(bookId: string): void {
+    const initialCount = this.books.length;
+    this.books = this.books.filter((b) => b.id !== bookId);
 
-export default AddTaskForm;
+    if (initialCount === this.books.length) {
+      console.log(`Book with ID ${bookId} not found.`);
+      return;
+    }
+
+    console.log(`Removed book with ID: ${bookId}`);
+  }
+}
 ```
 
 ---
 
-### **Step 4: Use Components Together**
+#### Step 5: Entry Point for the App
 
-In `src/App.tsx`:
-
+In `src/app.ts`:
 ```typescript
-import React from "react";
-import { useTasks } from "./hooks/useTasks";
-import TaskList from "./components/TaskList";
-import AddTaskForm from "./components/AddTaskForm";
+import { LibraryService } from "./services/LibraryService";
+import { BookStatus } from "./enums/BookStatus";
 
-const App: React.FC = () => {
-  const { tasks, addTask, toggleTask } = useTasks();
+const library = new LibraryService();
 
-  return (
-    <div className="p-4">
-      <h1 className="text-2xl font-bold">Task Manager</h1>
-      <AddTaskForm addTask={addTask} />
-      <TaskList tasks={tasks} toggleTask={toggleTask} />
-    </div>
-  );
-};
+// Add Books
+const book1Id = library.addBook("The Great Gatsby", "F. Scott Fitzgerald");
+const book2Id = library.addBook("1984", "George Orwell");
 
-export default App;
+// List Books
+library.listBooks();
+
+// Borrow a Book
+library.updateStatus(book1Id, BookStatus.Borrowed);
+library.listBooks();
+
+// Remove a Book
+library.removeBook(book2Id);
+library.listBooks();
 ```
 
 ---
 
-### **Step 5: Keep It Simple, Avoid YAGNI**
+### **How to Run**
 
-- No unnecessary features or complex animations to start with.
-- No advanced state management (like Redux) unless required.
-- Expand later if needed (e.g., filtering tasks by status).
+1. Execute the program:
+   ```bash
+   npx ts-node src/app.ts
+   ```
+2. Expected Output:
+```plaintext
+Added book: The Great Gatsby
+Added book: 1984
+All Books:
+ID: <generated-id-1>, Title: The Great Gatsby, Status: Available
+ID: <generated-id-2>, Title: 1984, Status: Available
+Updated book "The Great Gatsby" to status: Borrowed
+All Books:
+ID: <generated-id-1>, Title: The Great Gatsby, Status: Borrowed
+ID: <generated-id-2>, Title: 1984, Status: Available
+Removed book with ID: <generated-id-2>
+All Books:
+ID: <generated-id-1>, Title: The Great Gatsby, Status: Borrowed
+```
 
 ---
 
-### **Principles in Use**
+### ** This Covers TypeScript Concepts**
 
-1. **SOLID**: Each component/class is responsible for a single task.
-2. **KISS**: Minimal code. Only the required features.
-3. **DRY**: Utility functions (e.g., unique ID generation) are reused.
-4. **YAGNI**: Skip filtering/analytics until necessary.
+1. **Basic Types**:
+   - `string`, `array`, and `boolean` used in `Book` interface and logic.
+
+2. **Interfaces**:
+   - `Book` model interface ensures consistent data structure.
+
+3. **Enums**:
+   - `BookStatus` enum simplifies representing book states.
+
+4. **Classes**:
+   - `LibraryService` encapsulates all book operations.
+
+5. **Modules**:
+   - Organized into `models`, `enums`, and `services`.
+
+6. **Generics** (Optional):
+   - Introduce a helper function for reusable utilities later, e.g., filtering books.
+
+7. **Object-Oriented Thinking**:
+   - Encapsulation in the `LibraryService` class ensures modular functionality.
 
 ---
 
-This simple **Task Management App** gives you a hands-on introduction to the principles while keeping the project minimal and focused. Let me know if you'd like further clarifications! 🚀
+### **Possible Extensions (If Needed)**
+
+If you want to include more TypeScript concepts later:
+1. **Generics**:
+   - Add a generic filter method to filter books by any field (e.g., author name).
+
+2. **Advanced Types**:
+   - Use Union or Intersection Types for advanced filtering logic.
+
+---
+
+This **Mini Library Tracker** should give you a solid understanding of **TypeScript fundamentals** while being compact and easy to implement. Let me know if you need clarification or additional features! 🚀
