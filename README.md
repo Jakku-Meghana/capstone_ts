@@ -1,243 +1,87 @@
 
+### `README.md`
 
-### **Capstone Project: Library Book Tracker**
+```markdown
+# JavaScript Capstone Project
 
----
+## Project Overview
+This repository contains unit test cases for the JavaScript Capstone Project. Candidates are required to create HTML, CSS, and JavaScript files that pass these test cases.
 
-### **Project Description**
+## Instructions
 
-This project focuses just on **books** with type-safe operations:
-1. **Add a Book.**
-2. **List Books.**
-3. **Update Book Status.**
-4. **Remove a Book.**
-
----
-
-### **Typescript Concepts Covered**
-
-1. **Basic Types**: String, number, boolean, arrays.
-2. **Interfaces**: Model the structure of a book.
-3. **Enums**: Define book statuses (available, borrowed).
-4. **Classes**: Encapsulate operations inside a `Library` class.
-5. **Generics**: Make reusable utility functions.
-6. **Modules**: Organize the project into logical files.
-
----
-
----
-
-### **Project Setup**
-
-#### Step 1: Initialize TypeScript Project
+### 1. Clone the Repository
+Clone this repository to get the unit test cases.
 ```bash
-npm init -y
-npm install typescript --save-dev
-npx tsc --init
+git clone https://autocode.git.epam.com/epm-cmps-in/dep/javascript/js-capstone-project.git
 ```
 
----
-
-#### Step 2: Project Structure
-
-```plaintext
-src/
-├── enums/
-│   └── BookStatus.ts       // Enum for book availability
-├── models/
-│   └── Book.ts             // Interface for Book
-├── services/
-│   └── LibraryService.ts   // Class to manage library operations
-├── utils/
-│   └── generateId.ts       // Utility for generating IDs
-└── app.ts                  // Entry point
+### 2. Install Dependencies
+Navigate into the cloned repository and install the required dependencies.
+```bash
+npm install
 ```
 
----
-
-### **Step-by-Step Implementation**
-
-#### Step 1: Enum for Book Status
-
-In `src/enums/BookStatus.ts`:
-```typescript
-export enum BookStatus {
-  Available = "Available",
-  Borrowed = "Borrowed",
-}
+### 3. Create the Required Files and Implement Your Solution
+Create the required files and implement your solution to pass the provided test cases. Your project should be structured as follows:
+```
+js-capstone-project/
+├── src/
+│   ├── css/
+│   │   └── styles.css
+│   ├── index.html
+│   └── js/
+│       └── scripts.js
 ```
 
----
+### 4. Ensure Proper IDs and Class Names
+The test cases rely on specific IDs and class names in the HTML and JavaScript files. Make sure your implementation adheres to the following requirements:
 
-#### Step 2: Interface for Book
+#### HTML Requirements
+- **Semantic Tags**: Your HTML should include the following semantic tags:
+  - `header`
+  - `nav`
+  - `main`
+  - `footer`
+  - `section`
+  - `article`
+  
+- **Subscribe Form**: The subscribe form should have:
+  - A form element with the ID `subscribeForm`
+  - An input field for the email with the ID `email`
+  - A submit button
+  - A div for displaying messages with the ID `subscribeMessage`
+  
+- **Chat Box**: The chat box should have:
+  - A div element with the ID `chatBox`
+  - An input field for the query with the ID `chatInput`
+  - A submit button with the ID `chatSubmit`
+  - A div for displaying responses with the ID `chatResponse`
 
-In `src/models/Book.ts`:
-```typescript
-import { BookStatus } from "../enums/BookStatus";
+#### JavaScript Requirements
+- **Event Listener Setup**: Ensure that you add event listeners to the subscribe form and chat box as per the following:
+  - Subscribe form submit event should call a function to handle form submission.
+  - Chat submit button click event should call a function to handle chat queries.
 
-export interface Book {
-  id: string;         // Unique book ID
-  title: string;      // Title of the book
-  author: string;     // Author name
-  status: BookStatus; // Status of the book (available/borrowed)
-}
+### 5. Run the Tests
+Run the tests to check if your implementation meets the requirements.
+```bash
+npm test
 ```
 
----
-
-#### Step 3: Utility for Generating IDs
-
-In `src/utils/generateId.ts`:
-```typescript
-export const generateId = (): string => crypto.randomUUID();
+## Directory Structure for Solution
+You need to create the following structure in their solutions:
 ```
-
----
-
-#### Step 4: Library Service Class
-
-In `src/services/LibraryService.ts`:
-```typescript
-import { Book } from "../models/Book";
-import { BookStatus } from "../enums/BookStatus";
-
-export class LibraryService {
-  private books: Book[] = []; // Book storage
-
-  // Add a New Book
-  addBook(title: string, author: string): string {
-    const newBook: Book = {
-      id: crypto.randomUUID(),
-      title,
-      author,
-      status: BookStatus.Available,
-    };
-    this.books.push(newBook);
-    console.log(`Added book: ${newBook.title}`);
-    return newBook.id; // Return ID
-  }
-
-  // List All Books
-  listBooks(): void {
-    console.log("All Books:");
-    this.books.forEach((book) =>
-      console.log(`ID: ${book.id}, Title: ${book.title}, Status: ${book.status}`)
-    );
-  }
-
-  // Update Book Status
-  updateStatus(bookId: string, status: BookStatus): void {
-    const book = this.books.find((b) => b.id === bookId);
-    if (!book) {
-      console.log(`Book with ID ${bookId} not found.`);
-      return;
-    }
-    book.status = status;
-    console.log(`Updated book "${book.title}" to status: ${status}`);
-  }
-
-  // Remove a Book
-  removeBook(bookId: string): void {
-    const initialCount = this.books.length;
-    this.books = this.books.filter((b) => b.id !== bookId);
-
-    if (initialCount === this.books.length) {
-      console.log(`Book with ID ${bookId} not found.`);
-      return;
-    }
-
-    console.log(`Removed book with ID: ${bookId}`);
-  }
-}
-```
-
----
-
-#### Step 5: Entry Point for the App
-
-In `src/app.ts`:
-```typescript
-import { LibraryService } from "./services/LibraryService";
-import { BookStatus } from "./enums/BookStatus";
-
-const library = new LibraryService();
-
-// Add Books
-const book1Id = library.addBook("The Great Gatsby", "F. Scott Fitzgerald");
-const book2Id = library.addBook("1984", "George Orwell");
-
-// List Books
-library.listBooks();
-
-// Borrow a Book
-library.updateStatus(book1Id, BookStatus.Borrowed);
-library.listBooks();
-
-// Remove a Book
-library.removeBook(book2Id);
-library.listBooks();
-```
-
----
-
-### **How to Run**
-
-1. Execute the program:
-   ```bash
-   npx ts-node src/app.ts
-   ```
-2. Expected Output:
-```plaintext
-Added book: The Great Gatsby
-Added book: 1984
-All Books:
-ID: <generated-id-1>, Title: The Great Gatsby, Status: Available
-ID: <generated-id-2>, Title: 1984, Status: Available
-Updated book "The Great Gatsby" to status: Borrowed
-All Books:
-ID: <generated-id-1>, Title: The Great Gatsby, Status: Borrowed
-ID: <generated-id-2>, Title: 1984, Status: Available
-Removed book with ID: <generated-id-2>
-All Books:
-ID: <generated-id-1>, Title: The Great Gatsby, Status: Borrowed
-```
-
----
-
-### ** This Covers TypeScript Concepts**
-
-1. **Basic Types**:
-   - `string`, `array`, and `boolean` used in `Book` interface and logic.
-
-2. **Interfaces**:
-   - `Book` model interface ensures consistent data structure.
-
-3. **Enums**:
-   - `BookStatus` enum simplifies representing book states.
-
-4. **Classes**:
-   - `LibraryService` encapsulates all book operations.
-
-5. **Modules**:
-   - Organized into `models`, `enums`, and `services`.
-
-6. **Generics** (Optional):
-   - Introduce a helper function for reusable utilities later, e.g., filtering books.
-
-7. **Object-Oriented Thinking**:
-   - Encapsulation in the `LibraryService` class ensures modular functionality.
-
----
-
-### **Possible Extensions (If Needed)**
-
-If you want to include more TypeScript concepts later:
-1. **Generics**:
-   - Add a generic filter method to filter books by any field (e.g., author name).
-
-2. **Advanced Types**:
-   - Use Union or Intersection Types for advanced filtering logic.
-
----
-
-This **Mini Library Tracker** should give you a solid understanding of **TypeScript fundamentals** while being compact and easy to implement. Let me know if you need clarification or additional features! 🚀
+ts-capstone-project/
+├── dist/                     # Compiled JavaScript files (generated)
+├── src/                      # Source files in TypeScript
+│   ├── assets/               # Static files like images, fonts, etc.
+│   ├── css/                  # Stylesheets
+│   │   └── styles.css
+│   ├── index.html            # Main HTML file
+│   ├── ts/                   # TypeScript logic
+│   │   ├── main.ts           # Main entry point for TypeScript
+│   │   ├── events.ts         # Event handler logic
+│   │   ├── formHandler.ts    # Handles subscription form logic
+│   │   ├── chatHandler.ts    # Handles chat box logic
+│   │   └── utils.ts          # Utility helpers and reusable logic
+└── package.json              # NPM configuration
