@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Basic page setup -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travila</title>
+
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Preconnect for faster loading -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+  <link rel="manifest" href="/src/manifest.json">
+  <meta name="theme-color" content="#010F1C">
+  <script type="module" crossorigin src="/assets/index-BhK5eT_T.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DYrnQ_ky.css">
+<link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+
+<body class="bg-white text-gray-800">
+
+  <!-- Header section -->
+  <header id="site-header" role="banner" class="w-full font-roboto">
+
+    <!-- Top bar: contains shipping info, language, currency, and settings -->
+    <div class="w-full bg-[#010F1C] text-white text-[13px]">
+      <div class="max-w-[1300px] mx-auto h-[34px] flex items-center justify-between px-4">
+
+        <!-- Left: free shipping message -->
+        <div class="flex items-center">
+          <img src="/assets/images/truck.svg" alt="Truck Icon" class="w-[22px] h-[19px] mr-2" />
+          <span class="opacity-80">FREE Express Shipping On Orders $570+</span>
+        </div>
+
+        <!-- Right: language, currency, and settings -->
+        <div class="flex items-center space-x-6">
+
+          <!-- Language selection -->
+          <div class="flex items-center border-r border-white/20 pr-4">
+            <span>English</span>
+            <i class="fa-solid fa-chevron-down ml-2 text-[12px]"></i>
+          </div>
+
+          <!-- Currency selection -->
+          <div class="flex items-center border-r border-white/20 pr-4">
+            <span>USD</span>
+            <i class="fa-solid fa-chevron-down ml-2 text-[12px]"></i>
+          </div>
+
+          <!-- Settings menu -->
+          <div class="flex items-center">
+            <span>Setting</span>
+            <i class="fa-solid fa-chevron-down ml-2 text-[12px]"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Middle section: search bar and account area -->
+    <div class="w-full bg-white border-b border-[#E5E5E5]">
+      <div class="max-w-[1300px] mx-auto flex items-center justify-between h-[110px] px-4">
+
+        <!-- Search bar with category filter -->
+        <form id="searchForm" class="flex items-center h-[50px] w-[100%] md:w-[500px] border border-[#CFCFCF] rounded-md overflow-hidden" role="search" aria-label="Site search">
+          <input
+            id="siteSearch"
+            name="q"
+            type="search"
+            placeholder="Search for Products..."
+            class="flex-1 px-4 text-[14px] text-[#767A7D] outline-none"
+            aria-label="Search products"
+          />
+          <div class="h-[28px] w-px bg-[#CFCFCF]"></div>
+
+          <!-- Category selector -->
+          <button type="button" class="flex items-center gap-2 px-4 text-[14px] text-[#010F1C]" aria-haspopup="listbox" aria-expanded="false" aria-controls="categoryList">
+            Select Category
+            <i class="fa-solid fa-chevron-down text-[12px]"></i>
+          </button>
+
+          <!-- Search button -->
+          <button type="submit" class="w-[50px] h-full bg-[#E5E5E5] flex items-center justify-center" aria-label="Submit search">
+            <i class="fa-solid fa-magnifying-glass text-[#010F1C] text-[16px]"></i>
+          </button>
+        </form>
+
+        <!-- Account and shortcut icons -->
+        <div class="flex items-center gap-6">
+
+          <!-- Account section -->
+          <div class="flex items-center gap-2">
+            <div class="w-[44px] h-[44px] border border-[#DADADA] rounded-full flex items-center justify-center">
+              <i class="fa-regular fa-user text-[18px] text-[#010F1C]"></i>
+            </div>
+            <div>
+              <p class="text-[12px] text-[#767A7D]">Hello, Sign In</p>
+              <p class="text-[14px] text-[#010F1C] font-medium leading-tight">Your Account</p>
+            </div>
+          </div>
+
+          <!-- Favorites icon -->
+          <a href="#" class="relative">
+            <i class="fa-regular fa-heart text-[20px] text-[#010F1C]"></i>
+          </a>
+
+          <!-- Wishlist icon -->
+          <a href="#" class="relative">
+            <i class="fa-regular fa-bookmark text-[20px] text-[#010F1C]"></i>
+          </a>
+
+          <!-- Cart icon -->
+          <button class="relative">
+            <i class="fa-solid fa-cart-shopping text-[20px] text-[#010F1C]"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom navigation: menu links and hotline -->
+    <nav class="w-full bg-white">
+      <div class="max-w-[1300px] mx-auto flex items-center justify-between h-[60px] px-4">
+
+        <!-- All categories button -->
+        <button class="flex items-center gap-3 bg-[#010F1C] text-white px-5 py-[14px] rounded-sm">
+          <i class="fa-solid fa-bars text-[14px]"></i>
+          <span>All Categories</span>
+          <i class="fa-solid fa-chevron-down text-[12px] ml-1"></i>
+        </button>
+
+        <!-- Navigation links -->
+        <ul class="flex items-center gap-8 text-[15px] text-[#010F1C] font-medium">
+          <li><a href="#" class="hover:text-[#FFB342] transition">Home <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></a></li>
+          <li><a href="#" class="hover:text-[#FFB342] transition">Shop <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></a></li>
+          <li><a href="#" class="hover:text-[#FFB342] transition">Products <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></a></li>
+          <li><a href="#" class="hover:text-[#FFB342] transition">Coupons</a></li>
+          <li><a href="#" class="hover:text-[#FFB342] transition">Blog <i class="fa-solid fa-chevron-down text-[10px] ml-1"></i></a></li>
+          <li><a href="#" class="hover:text-[#FFB342] transition">Contact</a></li>
+        </ul>
+
+        <!-- Hotline information -->
+        <div class="flex items-center gap-3 text-[#010F1C]">
+          <i class="fa-solid fa-phone text-[20px]"></i>
+          <div class="leading-tight">
+            <p class="text-[12px] text-[#767A7D]">Hotline:</p>
+            <p class="text-[14px] font-medium">+(402) 763 282 46</p>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+  </header>
+  <!-- Main (moved from components) -->
+  <main id="site-main" role="main" class="relative w-full">
+
+    <!-- Hero Section -->
+    <section class="relative w-full max-w-[1920px] mx-auto h-[60vh] md:h-[516px] bg-[#115061] overflow-hidden" role="region" aria-label="Hero">
+      <img src="/src/assets/images/slider-shape1.png" alt="" class="absolute top-0 right-0 w-[25vw] max-w-[502px] h-auto opacity-10" />
+      <img src="/src/assets/images/slider-shape2.png" alt="" class="absolute right-[28vw] bottom-[5vh] w-[2vw] min-w-[30px] h-auto" />
+      <img src="/src/assets/images/slider-shape3.png" alt="" class="absolute right-[33vw] top-[4vh] w-[2.5vw] min-w-[36px] h-auto" />
+      <img src="/src/assets/images/slider-shape4.png" alt="" class="absolute left-[6vw] top-[20vh] w-[2vw] min-w-[32px] h-auto" />
+
+      <div class="absolute left-[10vw] top-[8vh] md:left-[15vw] md:top-[12vh] text-white">
+        <p class="text-sm md:text-base leading-[1.6] font-roboto font-normal">
+          Starting at <span class="font-semibold">$274.00</span>
+        </p>
+
+        <h2 class="mt-4 font-roboto font-black text-3xl md:text-5xl leading-tight max-w-[90%] md:max-w-[400px]">
+          The best tablet Collection 2023
+        </h2>
+
+        <div class="mt-3 flex flex-wrap items-center space-x-2 text-xl md:text-2xl leading-[1.4] font-oregano">
+          <span>Exclusive offer</span>
+          <span class="text-[#FFD43A] relative">
+            -35%
+            <img
+              src="/src/assets/images/yellow-line.svg"
+              alt="Off Tag"
+              class="absolute -bottom-2 left-0 w-[60%] md:w-[94px] h-auto pointer-events-none"
+            />
+          </span>
+          <span>off this week</span>
+        </div>
+
+        <a
+          href="#"
+          class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 bg-white text-[#010F1C] border border-white rounded-md shadow-sm font-roboto font-medium text-sm md:text-base"
+        >
+          Shop Now
+          <svg xmlns="http://www.w3.org/2000/svg" width="17" height="14" viewBox="0 0 17 14" fill="none">
+            <path d="M1 7h15M10 1l6 6-6 6" stroke="#010F1C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+
+      <img
+        src="/src/assets/images/slider-img-1.png"
+        alt="Product"
+        class="absolute right-[5vw] top-1/2 -translate-y-1/2 w-[40vw] max-w-[420px] h-auto object-contain"
+        loading="lazy"
+        decoding="async"
+      />
+
+      <div class="absolute left-1/2 -translate-x-1/2 bottom-[4vh] flex gap-2">
+        <div class="w-[10px] h-[10px] bg-white rounded-full"></div>
+        <div class="w-[10px] h-[10px] bg-white/20 rounded-full"></div>
+        <div class="w-[10px] h-[10px] bg-white/20 rounded-full"></div>
+      </div>
+    </section>
+
+    <!-- Section 1 (categories) -->
+    <section class="w-full max-w-[1300px] mx-auto mt-10 px-4 md:px-0">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-6 md:gap-10 justify-items-center">
+        <!-- category cards (static) -->
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[140px] md:w-[180px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,_#FFFFFF_0%,_#BDDEFF_100%)] flex items-center justify-center">
+            <img src="/src/assets/images/headphone.png" alt="Headphones" class="w-[50%] md:w-[76px] h-auto object-contain">
+          </div>
+          <h3 class="mt-5 text-[16px] md:text-[20px] font-medium text-[#010F1C]">Headphones</h3>
+          <p class="text-[13px] md:text-[14px] text-[#55585B] leading-[26px]">3 Product</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[140px] md:w-[180px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,_#FFFFFF_0%,_#BDDEFF_100%)] flex items-center justify-center">
+            <img src="/src/assets/images/samsung-phone.png" alt="Mobile Tablets" class="w-[50%] md:w-[76px] h-auto object-contain">
+          </div>
+          <h3 class="mt-5 text-[16px] md:text-[20px] font-medium text-[#010F1C]">Mobile Tablets</h3>
+          <p class="text-[13px] md:text-[14px] text-[#55585B] leading-[26px]">3 Product</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[140px] md:w-[180px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,_#FFFFFF_0%,_#BDDEFF_100%)] flex items-center justify-center">
+            <img src="/src/assets/images/speakers.png" alt="CPU Heat Pipes" class="w-[55%] md:w-[90px] h-auto object-contain">
+          </div>
+          <h3 class="mt-5 text-[16px] md:text-[20px] font-medium text-[#010F1C]">CPU Heat Pipes</h3>
+          <p class="text-[13px] md:text-[14px] text-[#55585B] leading-[26px]">2 Product</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[140px] md:w-[180px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,_#FFFFFF_0%,_#BDDEFF_100%)] flex items-center justify-center">
+            <img src="/src/assets/images/watch.png" alt="Smart Watch" class="w-[50%] md:w-[80px] h-auto object-contain">
+          </div>
+          <h3 class="mt-5 text-[16px] md:text-[20px] font-medium text-[#010F1C]">Smart Watch</h3>
+          <p class="text-[13px] md:text-[14px] text-[#55585B] leading-[26px]">3 Product</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center">
+          <div class="w-[140px] md:w-[180px] aspect-square rounded-full bg-[radial-gradient(circle_at_center,_#FFFFFF_0%,_#BDDEFF_100%)] flex items-center justify-center">
+            <img src="/src/assets/images/earphones.png" alt="Bluetooth" class="w-[40%] md:w-[66px] h-auto object-contain">
+          </div>
+          <h3 class="mt-5 text-[16px] md:text-[20px] font-medium text-[#010F1C]">Bluetooth</h3>
+          <p class="text-[13px] md:text-[14px] text-[#55585B] leading-[26px]">2 Product</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Section 3 (info cards) -->
+    <section class="max-w-[1100px] mx-auto mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div class="flex items-center gap-4 bg-[#F6F7F9] p-6 rounded-l-lg sm:rounded-none sm:rounded-l-lg">
+        <div class="flex items-center justify-center w-10 h-10 text-[#FD4B6B]">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13V5h11v8M3 13h11m-8 4a1 1 0 102 0m5 0a1 1 0 102 0m2-4h3l3 3v2h-3m-3-5v5m0-5H3" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-roboto font-bold text-[16px] text-[#010F1C]">Free Delivery</h3>
+          <p class="text-[14px] text-[#55585B] leading-[26px]">Orders from all item</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-[#F6F7F9] p-6">
+        <div class="flex items-center justify-center w-10 h-10 text-[#FD4B6B]">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 1.343-3 3v2c0 1.657 1.343 3 3 3s3-1.343 3-3m-3 3v4m0-10V4m0 0a4 4 0 014 4H8a4 4 0 014-4z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-roboto font-bold text-[16px] text-[#010F1C]">Return & Refund</h3>
+          <p class="text-[14px] text-[#55585B] leading-[26px]">Money back guarantee</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-[#F6F7F9] p-6">
+        <div class="flex items-center justify-center w-10 h-10 text-[#FD4B6B]">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.09 6.26L21 9.27l-4.91 3.58L17.18 21 12 17.27 6.82 21l1.09-8.15L3 9.27l6.91-.01L12 3z" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-roboto font-bold text-[16px] text-[#010F1C]">Member Discount</h3>
+          <p class="text-[14px] text-[#55585B] leading-[26px]">One every order over $140.00</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-4 bg-[#F6F7F9] p-6 rounded-r-lg sm:rounded-none sm:rounded-r-lg">
+        <div class="flex items-center justify-center w-10 h-10 text-[#FD4B6B]">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-7 h-7">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18 10V7a6 6 0 00-12 0v3M5 10a2 2 0 00-2 2v4a2 2 0 002 2h1m12-8a2 2 0 012 2v4a2 2 0 01-2 2h-1m-6 2h2a2 2 0 002-2v-1m-6 3a2 2 0 002 2h2a2 2 0 002-2v-1m-6 0v1" />
+          </svg>
+        </div>
+        <div>
+          <h3 class="font-roboto font-bold text-[16px] text-[#010F1C]">Support 24/7</h3>
+          <p class="text-[14px] text-[#55585B] leading-[26px]">Contact us 24 hours a day</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Products (dynamic grid) -->
+    <section id="section4" class="max-w-[1320px] mx-auto py-12">
+      <div class="flex items-center justify-between mb-6">
+        <h2 class="text-[36px] font-bold text-[#021D35] relative inline-flex items-center">
+          Trending Products
+          <span class="absolute -bottom-2 left-0 w-[114px] border-b-[4px] border-[#FF296A]"></span>
+        </h2>
+        <div class="flex space-x-6 text-[20px] font-normal">
+          <button class="text-[#010F1C] border-b-2 border-[#405FF2] pb-1">New</button>
+          <button class="text-[#A0A2A4] pb-1">Featured</button>
+          <button class="text-[#A0A2A4] pb-1">Top Sellers</button>
+        </div>
+      </div>
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Banners -->
+    <section class="relative max-w-[1320px] mx-auto flex flex-col lg:flex-row justify-between gap-4 px-4 lg:px-0 mt-16">
+      <!-- banner items are static background + image + text; keep as static here so layout doesn't change -->
+      <!-- The site data still controls images/contents where needed via JS if desired -->
+      <!-- Use the same markup pattern used previously; example placeholders (replace/extend as needed) -->
+      <div class="relative w-full lg:w-[50%] h-[260px] rounded-lg overflow-hidden bg-white">
+        <img src="/src/assets/images/banner1.jpg" alt="Banner 1" class="absolute inset-0 w-full h-full object-cover rounded-lg" />
+        <div class="absolute inset-0 flex flex-col justify-start left-6 top-6 text-[#010F1C] font-roboto space-y-3 z-10">
+          <p class="text-[16px] leading-[26px] font-normal">Sale 20% off all store</p>
+          <h3 class="text-[24px] lg:text-[28px] font-medium leading-[32px] max-w-[230px]">Smartphone
+BLU G91 Pro 2022</h3>
+          <a href="#" class="flex items-center text-[13px] font-medium hover:text-[#405FF2] mt-2">Shop Now</a>
+        </div>
+      </div>
+
+      <div class="relative w-full lg:w-[50%] h-[260px] rounded-lg overflow-hidden bg-white">
+        <img src="/src/assets/images/banner2.jpg" alt="Banner 2" class="absolute inset-0 w-full h-full object-cover rounded-lg" />
+        <div class="absolute inset-0 flex flex-col justify-start left-6 top-6 text-[#010F1C] font-roboto space-y-3 z-10">
+          <!-- <p class="text-[16px] leading-[26px] font-normal">Subtitle</p> -->
+          <h3 class="text-[24px] lg:text-[28px] font-medium leading-[32px] max-w-[230px]">HyperX Cloud II
+Wireless</h3>
+          <a href="#" class="flex items-center text-[13px] font-medium hover:text-[#405FF2] mt-2">Shop Now</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deal of the Day (dynamic) -->
+    <section id="deal-of-day" class="bg-[#ECF2F7] py-16">
+      <div class="max-w-[1320px] mx-auto px-4">
+        <div class="flex flex-col sm:flex-row justify-between items-center mb-10 relative">
+          <h2 class="text-[36px] font-bold text-[#021D35] relative">Deal of The Day<span class="absolute -bottom-2 left-0 w-24 border-b-4 border-[#FF296A]"></span></h2>
+          <button class="mt-4 sm:mt-0 bg-[#405FF2] text-white px-6 py-2 rounded-md flex items-center gap-2 hover:bg-[#2745e3] transition">View All Deals<svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+        <div id="dealGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div class="flex justify-center mt-8 space-x-3"><span class="w-2.5 h-2.5 bg-[#405FF2] rounded-full"></span><span class="w-2.5 h-2.5 bg-[#CAD4DB] rounded-full"></span></div>
+      </div>
+    </section>
+
+    <!-- Products Section (left list + products grid) -->
+    <section class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-3 gap-6" id="productsSection">
+      <div class="space-y-6 lg:col-span-1">
+        <article class="relative bg-white border-[3px] border-[#FF3494] rounded-lg overflow-hidden px-6 py-10">
+          <div class="absolute right-6 top-6 w-44 h-64 bg-contain bg-center bg-no-repeat" style="background-image:url('/src/assets/images/image2.png');"></div>
+          <h3 class="font-medium text-xl text-gray-900">Electronics<br/>Gadgets</h3>
+          <div class="w-24 h-[2px] bg-blue-600 mt-4 mb-6"></div>
+          <ul id="leftList" class="space-y-3 list-none pl-4">
+            <!-- static left list moved from data; can be updated later -->
+            <li class="flex items-start gap-3"><span class="w-[6px] h-[6px] bg-[#55585B] rounded-full mt-2"></span><span>Smartphone</span></li>
+            <li class="flex items-start gap-3"><span class="w-[6px] h-[6px] bg-[#55585B] rounded-full mt-2"></span><span>Headphones</span></li>
+            <li class="flex items-start gap-3"><span class="w-[6px] h-[6px] bg-[#55585B] rounded-full mt-2"></span><span>Smart Watch</span></li>
+          </ul>
+          <a href="#" class="inline-flex items-center gap-2 mt-6 text-sm font-medium text-gray-900">More Products<svg xmlns="http://www.w3.org/2000/svg" class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></a>
+        </article>
+        <div class="relative bg-gradient-to-r from-purple-600 to-pink-500 rounded-lg overflow-hidden text-white h-44 flex items-center px-6">
+          <div class="w-2/3"><div class="text-sm font-medium opacity-90">Only $99.00</div><h4 class="mt-3 font-bold text-2xl">Selected novelty<br/>Products</h4></div>
+          <div class="absolute right-6 bottom-4 w-36 h-28 bg-contain bg-no-repeat" style="background-image:url('/src/assets/images/image1.jpg');"></div>
+          <div class="absolute right-6 top-6 flex flex-col gap-2"><div class="w-2.5 h-2.5 bg-white rounded-full"></div><div class="w-2.5 h-2.5 bg-white/30 rounded-full"></div></div>
+        </div>
+      </div>
+      <div class="lg:col-span-2"><div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div></div>
+    </section>
+
+    <!-- Tablet promo -->
+    <section id="tabletSection" class="w-full max-w-[1296px] mx-auto bg-[#405FF2] rounded-lg overflow-hidden mt-12 md:mt-16 z-10 clear-both relative px-6 md:px-[80px] py-8 md:py-0">
+      <div class="relative min-h-[380px] md:min-h-[500px]">
+        <h4 class="pointer-events-none absolute inset-x-0 bottom-0 hidden md:flex justify-center text-[200px] lg:text-[340px] leading-[150px] lg:leading-[238px] font-black uppercase text-black/5">TABLET</h4>
+        <div class="relative z-20 max-w-[480px] md:absolute md:left-[80px] md:top-[97px]">
+          <p class="uppercase text-white/80 tracking-[0.8px] text-sm md:text-[16px] font-medium leading-[26px]">Tablet Collection 2023</p>
+          <h3 class="mt-3 text-[32px] md:text-[54px] leading-[40px] md:leading-[62px] font-extrabold text-black">Galaxy Tab S6 Lite Android Tablet</h3>
+          <div class="mt-3">
+            <p class="text-[13px] md:text-[14px] text-black/70 line-through leading-[20px]">$320</p>
+            <p class="text-[30px] md:text-[40px] font-medium leading-[30px] text-black tracking-[-1.6px]">$288</p>
+          </div>
+          <button class="mt-5 bg-[#010F1C] text-white text-[14px] font-medium leading-[26px] rounded-md px-8 py-2 w-fit hover:bg-[#021b2d] transition">
+            Shop now
+          </button>
+        </div>
+        <div class="hidden md:block absolute left-[660px] top-[42px] w-[400px] h-[400px] rounded-full" style="background:radial-gradient(50% 50% at 50% 50%, rgba(171,215,255,0.25) 0%, rgba(3,76,219,0.35) 100%);"></div>
+        <img src="/src/assets/images/tablet-image.png" alt="Tablet Banner" class="absolute md:right-[80px] md:top-1/2 md:-translate-y-1/2 right-0 mx-auto md:mx-0 w-[280px] md:w-[420px] h-auto md:h-[367px] object-contain z-20 mt-6 md:mt-0" />
+        <img src="/src/assets/images/banner-slider-offer.png" alt="Offer Badge" class="absolute hidden md:block left-[50%] md:left-[827px] top-[20px] md:top-[35px] w-[80px] md:w-[111px] h-[80px] md:h-[111px] -translate-x-1/2 md:translate-x-0 z-30" />
+      </div>
+    </section>
+
+    <!-- New Arrivals (dynamic) -->
+    <section id="newArrivalsSection" class="max-w-[1320px] mx-auto px-4 py-12 md:py-16">
+      <div class="relative mb-10">
+        <h2 class="text-[32px] md:text-[36px] font-bold text-[#021D35] inline-flex items-center gap-2">
+          New Arrivals
+        </h2>
+        <div class="absolute left-0 -bottom-2 w-[115px] h-[4px] border-b-[4px] border-[#FF296A] rounded-full"></div>
+        <div class="absolute left-0 right-0 top-[120%] h-[1px] bg-[#F0F2F4]"></div>
+
+        <div class="absolute right-0 top-0 flex gap-3">
+          <button class="w-10 h-10 border border-[#010F1C]/10 rounded-full flex items-center justify-center hover:bg-gray-100 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#55585B" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button class="w-10 h-10 border border-[#010F1C]/10 rounded-full flex items-center justify-center hover:bg-gray-100 transition">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="#55585B" class="w-4 h-4">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="newArrivalsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+    </section>
+
+    <!-- Three column lists -->
+    <section id="threeColumnSection" class="max-w-[1320px] mx-auto px-4 py-12 bg-white relative">
+      <div id="threeColumnGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+    </section>
+
+    <!-- Blog -->
+    <section id="blogSection" class="relative w-[1320px] mx-auto bg-white py-8 md:py-10">
+      <div class="flex items-center justify-between mb-6 relative">
+        <div class="relative">
+          <h3 class="text-[36px] font-bold text-[#021D35] leading-[43px] flex items-center">Latest news & articles</h3>
+          <img src="/src/assets/images/blog-red-line.svg" alt="red line" class="absolute left-0 bottom-[-12px] w-[114px] h-[35px]" />
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="w-[630px] h-[2px] bg-[#F0F2F4]"></div>
+          <a href="#" class="relative flex items-center justify-center bg-[#405FF2] rounded-md w-[155px] h-[42px] text-white font-roboto font-medium text-[14px] leading-[26px]">
+            View All Blog
+            <svg class="absolute right-4 w-[17px] h-[14px]" fill="none" stroke="white" stroke-width="1.5" viewBox="0 0 17 14">
+              <path d="M1 7h14M10 1l5.5 6L10 13" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-3 gap-[20px] mt-[10px]"></div>
+    </section>
+
+    <!-- Instagram grid -->
+    <section id="instagramSection" class="relative w-full">
+      <div class="max-w-[1320px] mx-auto px-4 mt-10 mb-10"><div id="instagramGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-6"></div></div>
+    </section>
+
+    <!-- Subscribe -->
+    <section id="subscribeSection" class="w-full bg-[#F9FBFC]">
+      <div class="max-w-[1320px] mx-auto px-4 py-8">
+        <div class="relative flex flex-col md:flex-row items-center justify-between gap-6 md:gap-0 bg-[#F9FBFC] rounded-md overflow-hidden px-4 md:px-12 py-6">
+          <img src="/src/assets/images/sub3.png" class="hidden md:block absolute left-0 top-0 w-[608px] h-[173px] opacity-40 pointer-events-none" alt="">
+          <img src="/src/assets/images/sub2.png" class="hidden md:block absolute left-[192px] top-[106px] w-[102px] h-[17px] opacity-40 pointer-events-none" alt="">
+          <img src="/src/assets/images/pink-dot.png" class="hidden md:block absolute left-[230px] bottom-[20px] w-[27px] h-[26px] opacity-40 pointer-events-none" alt="">
+          <img src="/src/assets/images/sub1.png" class="hidden md:block absolute right-[230px] top-[-10px] w-[120px] h-[190px] pointer-events-none" alt="">
+          <img src="/src/assets/images/plane.png" class="absolute right-6 top-3 w-[41px] h-[43px] pointer-events-none" alt="">
+          <div class="flex-1 text-left z-10">
+            <p class="text-[14px] md:text-[16px] font-medium uppercase text-black mb-1 leading-[1.4]">Sale 20% off all store</p>
+            <h3 class="text-[24px] md:text-[40px] font-extrabold leading-[1] text-black">Subscribe our Newsletter</h3>
+          </div>
+          <form id="subscribeForm" class="z-10 flex-shrink-0 w-full md:w-[500px]">
+            <div class="flex items-center h-[60px] bg-white rounded-[8px] overflow-hidden shadow-sm">
+              <input
+                id="subscribeEmail"
+                name="email"
+                type="email"
+                placeholder="Enter Your Email"
+                class="flex-1 h-full bg-transparent text-[#111827] text-[14px] px-4 outline-none"
+                required
+                aria-label="Email address"
+              />
+              <button
+                type="submit"
+                class="w-[142px] h-full bg-[#010F1C] text-white text-[14px] font-medium flex items-center justify-center"
+                aria-label="Subscribe to newsletter"
+              >
+                Subscribe
+              </button>
+            </div>
+            <!-- Accessible status for screen readers and sighted users -->
+            <div id="subscribeMessage" role="status" aria-live="polite" class="sr-only mt-2 text-sm text-red-600"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (moved from components) -->
+  <footer id="site-footer" role="contentinfo" class="h-[698px] w-full relative bg-black text-white font-Manrope">
+    <div class="mx-auto relative" style="width:1248px; top:82px;">
+      <div class="flex gap-8 relative" style="height:320px;">
+        <div class="w-[288px] pr-4">
+          <div class="flex items-center gap-3 mb-4">
+            <img src="/src/assets/images/footer-logo.svg" alt="palm tree icon" />
+          </div>
+          <p class="text-white font-medium text-base leading-7 mb-6" style="width:318px; height:52px;">
+            Dive into local recommendations for a truly authentic experience.
+          </p>
+          <div class="space-y-4 text-sm">
+            <div class="flex items-start gap-3 text-[16px]">
+              <img src="/src/assets/images/address.svg" alt="location icon" />
+              <div class="text-[16px] font-medium leading-6 text-[#8E8E8E]">
+                4517 Washington Ave. Manchester, Kentucky 39495
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 text-[16px]">
+              <img src="/src/assets/images/hour-work.svg" alt="clock icon" />
+              <div class="text-[16px] font-medium text-[#8E8E8E]">Hours: 8:00 - 17:00, Mon - Sat</div>
+            </div>
+
+            <div class="flex items-center gap-3 text-[16px]">
+              <img src="/src/assets/images/mail.svg" alt="mail icon" />
+              <div class="text-[16px] font-medium text-[#8E8E8E]">support@travila.com</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex-1 flex gap-12" style="padding-left:20px; padding-top:6px;">
+          <div class="w-[176px]">
+            <div class="text-white font-medium text-[18px] leading-7 mb-3">Company</div>
+            <ul class="space-y-3 text-[16px] font-normal text-[#8E8E8E]">
+              <li>About Us</li>
+              <li>Community Blog</li>
+              <li>Jobs & Careers</li>
+              <li>Contact Us</li>
+              <li>Our Awards</li>
+            </ul>
+          </div>
+
+          <div class="w-[176px]">
+            <div class="text-white font-medium text-[18px] leading-7 mb-3">Services</div>
+            <ul class="space-y-3 text-[16px] font-normal text-[#8E8E8E]">
+              <li>Tour Guide</li>
+              <li>Tour Booking</li>
+              <li>Hotel Booking</li>
+              <li>Ticket Booking</li>
+              <li>Rental Services</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="w-[256px] ml-auto">
+          <div class="text-white font-medium text-[18px] leading-7 mb-6">Newsletter</div>
+          <div class="rounded-[100px] border border-[#575756] px-4 py-3 mb-4 flex items-center gap-3 bg-black">
+            <img src="/src/assets/images/email.svg" alt="mail icon" />
+            <input placeholder="Enter your email" class="bg-transparent outline-none text-[16px] font-['Urbanist'] text-[#737373] w-full">
+          </div>
+          <button class="w-full h-14 rounded-full text-black font-bold text-[16px] bg-[#405FF2] flex items-center justify-center">Subscribe</button>
+        </div>
+      </div>
+
+      <div class="mt-8 border border-[#313131] rounded-[32px] h-[160px] flex items-center px-8 border-r border-[#313131]" style="gap:32px;">
+        <div class="flex-1 flex items-center gap-6 pl-6">
+          <div class="w-[60px] h-[60px] rounded-full inline-flex items-center justify-center bg-black">
+            <img src="/src/assets/images/help.svg" alt="phone icon" />
+          </div>
+          <div>
+            <div class="text-[16px] font-medium text-white">Need help? Call us</div>
+            <div class="text-[24px] font-extrabold text-white mt-2">1-800-222-8888</div>
+          </div>
+        </div>
+
+        <div class="flex-1 flex items-center gap-6 justify-center border-r border-[#313131] pr-8">
+          <div class="w-[60px] h-[60px] rounded-full inline-flex items-center justify-center bg-black">
+            <img src="/src/assets/images/join.svg" alt="affiliate icon" />
+          </div>
+          <div class="text-[20px] font-bold">Join Travila Affiliate Program Today !</div>
+        </div>
+
+        <div class="flex-1 flex items-center gap-6 pr-6 justify-end">
+          <div class="w-[60px] h-[60px] rounded-full inline-flex items-center justify-center bg-black">
+            <img src="/src/assets/images/msg.svg" alt="message icon" />
+          </div>
+          <div class="text-right">
+            <div class="text-white font-bold text-[20px]">Send us a message</div>
+            <div class="text-white font-medium text-[12px] mt-2 w-[224px]">Contact our agents about your booking, and we'll reply as soon as possible.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between mt-6">
+        <div class="text-[14px] font-medium">© 2024 Travila Inc. All rights reserved.</div>
+
+        <div class="flex items-center gap-4">
+          <div class="text-[18px] font-bold mr-3">Follow us</div>
+          <div class="flex gap-3">
+            <button class="w-11 h-11 rounded-full border border-[#575756] flex items-center justify-center">
+              <img src="/src/assets/images/insta.svg" alt="Instagram" />
+            </button>
+            <button class="w-11 h-11 rounded-full border border-[#575756] flex items-center justify-center">
+              <img src="/src/assets/images/facebook.svg" alt="Facebook" />
+            </button>
+            <button class="w-11 h-11 rounded-full border border-[#575756] flex items-center justify-center">
+              <img src="/src/assets/images/spacex.svg" alt="Twitter" />
+            </button>
+            <button class="w-11 h-11 rounded-full border border-[#575756] flex items-center justify-center">
+              <img src="/src/assets/images/youtube.svg" alt="YouTube" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal AI Chat widget (accessible, keyboard-friendly) -->
+  <div id="chatBox" class="fixed right-4 bottom-6 w-[320px] md:w-[380px] bg-white border border-[#E6E6E6] rounded-xl shadow-lg overflow-hidden z-50" aria-live="polite" role="region" aria-label="AI chat">
+    <div class="px-4 py-3 bg-[#010F1C] text-white flex items-center justify-between">
+      <div class="font-medium">Travila Assistant</div>
+      <button id="chatClose" aria-label="Close chat" class="text-white/70 hover:text-white">✕</button>
+    </div>
+    <div class="p-3">
+      <label for="chatInput" class="sr-only">Chat input</label>
+      <input id="chatInput" type="text" placeholder="Ask about products, deals, or travel tips" class="w-full px-3 py-2 border rounded-md mb-2 outline-none" />
+      <div class="flex items-center gap-2">
+        <button id="chatSubmit" class="flex-1 bg-[#405FF2] text-white px-4 py-2 rounded-md" aria-label="Send chat">Send</button>
+        <button id="chatClear" class="px-3 py-2 border rounded-md">Clear</button>
+      </div>
+      <div id="chatResponse" class="mt-3 min-h-[36px] text-sm text-gray-800" aria-live="polite"></div>
+    </div>
+  </div>
+
+</body>
+</html>

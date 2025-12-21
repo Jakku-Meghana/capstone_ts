@@ -1,0 +1,24 @@
+{
+  "name": "capstone-project-typescript",
+  "version": "1.0.0",
+  "description": "Convert your existing HTML, CSS, and JavaScript project from JavaScript module into a structured NPM-based project using TypeScript for better maintainability, scalability, and development efficiency",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.18",
+    "autoprefixer": "^10.4.23",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vite-plugin-pwa": "^1.2.0"
+  }
+}

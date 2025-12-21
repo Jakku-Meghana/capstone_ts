@@ -1,0 +1,24 @@
+{
+  "trendingProducts": [
+    { "id": 1, "name": "Galaxy Tab S6 Lite", "category": "Tablets", "price": 288, "oldPrice": 320, "rating": 4.5, "reviews": 24, "img": "/src/assets/images/slider-img-1.png", "stock": true },
+    { "id": 2, "name": "HyperX Cloud II", "category": "Headphones", "price": 99, "oldPrice": 120, "rating": 4.2, "reviews": 10, "img": "/src/assets/images/headphone.png", "stock": true }
+  ],
+  "deals": [
+    { "id": 1, "name": "BLU G91 Pro 2022", "category": "Smartphone", "price": 199, "oldPrice": 249, "rating": 4.1, "reviews": 12, "img": "/src/assets/images/banner1.jpg" }
+  ],
+  "products2": [
+    { "id": 1, "name": "Wireless Speaker", "category": "Audio", "price": 59, "oldPrice": null, "rating": 4.0, "reviews": 8, "img": "/src/assets/images/speakers.png" }
+  ],
+  "newArrivals": [
+    { "id": 1, "name": "Smart Watch Pro", "category": "Wearables", "price": 129, "oldPrice": 149, "rating": 4.3, "reviews": 6, "img": "/src/assets/images/watch.png" }
+  ],
+  "threeColumns": [
+    { "title": "Top Rated", "items": [ { "id": 1, "name": "Noise Cancelling Headphones", "category": "Audio", "price": 199, "rating": 5, "reviews": 45, "img": "/src/assets/images/headphone.png" } ] },
+    { "title": "Best Sellers", "items": [ { "id": 2, "name": "Bluetooth Earbuds", "category": "Audio", "price": 49, "rating": 4, "reviews": 30, "img": "/src/assets/images/earphones.png" } ] },
+    { "title": "Recommended", "items": [ { "id": 3, "name": "Portable Charger", "category": "Accessories", "price": 25, "rating": 4, "reviews": 18, "img": "/src/assets/images/image1.jpg" } ] }
+  ],
+  "blogs": [
+    { "id": 1, "title": "Best Travel Gadgets 2024", "date": "Nov 12", "categories": ["Travel","Gadgets"], "excerpt": "A curated list of travel-friendly gadgets.", "img": "/src/assets/images/banner2.jpg", "link": "#" }
+  ],
+  "instagram": ["insta1.jpg","insta2.jpg","insta3.jpg"]
+}
