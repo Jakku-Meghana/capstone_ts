@@ -1,33 +1,89 @@
 import data from "../data/data.json" assert { type: "json" };
 
+// Type Definitions
+interface Product {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  oldPrice?: number;
+  rating: number;
+  reviews: number;
+  img: string;
+  stock?: boolean;
+}
+
+interface BlogPost {
+  id: number;
+  title: string;
+  date: string;
+  categories: string[];
+  excerpt: string;
+  img: string;
+  link: string;
+}
+
+interface InstagramPost {
+  id: number;
+  img: string;
+  link: string;
+}
+
+interface DataStructure {
+  trendingProducts: Product[];
+  deals: Product[];
+  products2: Product[];
+  newArrivals: Product[];
+  threeColumns: Product[];
+  blogs: BlogPost[];
+  instagram: InstagramPost[];
+}
+
+// Type Guard
+function isHTMLElement(element: Element | null): element is HTMLElement {
+  return element !== null && element instanceof HTMLElement;
+}
+
+// Generic Debounce Function
+function debounce<T extends (...args: any[]) => any>(
+  fn: T,
+  wait: number = 300
+): (...args: Parameters<T>) => void {
+  let t: NodeJS.Timeout;
+  return (...args: Parameters<T>) => {
+    clearTimeout(t);
+    t = setTimeout(() => fn(...args), wait);
+  };
+}
+
 /* small helpers */
-const resolve = (p) => new URL(p, import.meta.url).href;
-const htmlToFragment = (html) => {
-  const template = document.createElement("template");
-  template.innerHTML = html.trim();
-  return template.content;
+const resolve = (p: string): string => new URL(p, import.meta.url).href;
+const htmlToFragment = (html: string): DocumentFragment => {
+  const template = document.createElement("template");
+  template.innerHTML = html.trim();
+  return template.content;
 };
-const imgAttrs = (src, { alt = "", srcset = "", sizes = "" } = {}) =>
-  `src="${src}" ${srcset ? `srcset="${srcset}"` : ""} ${sizes ? `sizes="${sizes}"` : ""} alt="${alt.replace(/"/g,'')}" loading="lazy" decoding="async"`;
+const imgAttrs = (src: string, { alt = "", srcset = "", sizes = "" } = {}): string =>
+  `src="${src}" ${srcset ? `srcset="${srcset}"` : ""} ${sizes ? `sizes="${sizes}"` : ""} alt="${alt.replace(/"/g,'')}" loading="lazy" decoding="async"`;
 
 /* Modularization Helpers (SRP Enhancement) */
 
 /**
  * Generates the HTML string for the product's old/list price display.
- * @param {string|number} oldPriceValue - The price before discount.
- * @param {string} [cls='text-gray-400 line-through text-sm'] - Optional Tailwind classes.
- * @returns {string} The formatted price span or an empty string.
+ * @param oldPriceValue - The price before discount.
+ * @param cls - Optional Tailwind classes.
+ * @returns The formatted price span or an empty string.
  */
-const getOldPriceHtml = (oldPriceValue, cls = 'text-gray-400 line-through text-sm') => {
+const getOldPriceHtml = (oldPriceValue: string | number, cls: string = 'text-gray-400 line-through text-sm'): string => {
     return oldPriceValue ? `<span class='${cls}'>${fmt(oldPriceValue)}</span>` : '';
 };
 
 /**
  * Generates the HTML badge for product status (e.g., Out-of-Stock).
- * @param {boolean} stockStatus - The product's stock status (true/false).
- * @returns {string} The stock badge HTML or an empty string.
+ * @param stockStatus - The product's stock status (true/false).
+ * @returns The stock badge HTML or an empty string.
  */
-const getProductBadgeHtml = (stockStatus) => {
+const getProductBadgeHtml = (stockStatus: boolean): string => {
     // Only display badge if stock is explicitly false
     if (stockStatus === false) {
         return `<span class='absolute top-3 right-3 bg-red-500 text-white text-xs px-2 py-1 rounded'>Out-Of-Stock</span>`;
@@ -37,9 +93,9 @@ const getProductBadgeHtml = (stockStatus) => {
 
 /**
  * Generates the static HTML template for a generic countdown timer (DAY, HRS, etc.).
- * @returns {string} The HTML string for the timer display.
+ * @returns The HTML string for the timer display.
  */
-const getCountdownHtml = () => {
+const getCountdownHtml = (): string => {
     const labels = ["DAY", "HRS", "MIN", "SEC"];
     return `<div class="flex space-x-3">${labels.map(l => 
         `<div class="w-12 h-12 border border-[#E4E5E9] rounded-md flex flex-col items-center justify-center">
@@ -59,11 +115,11 @@ const getCountdownHtml = () => {
  * @param {number|string} v - The value to format.
  * @returns {string} The formatted price string (e.g., "$19.99").
  */
-const fmt = (v) => {
-  if (v == null || v === "") return "";
-  const n = Number(v);
-  // Check if the number is valid and finite before formatting to prevent NaNs/Infinity
-  return Number.isFinite(n) ? `$${n.toFixed(2)}` : String(v);
+const fmt = (v: number | string): string => {
+  if (v == null || v === "") return "";
+  const n = Number(v);
+  // Check if the number is valid and finite before formatting to prevent NaNs/Infinity
+  return Number.isFinite(n) ? `$${n.toFixed(2)}` : String(v);
 };
 
 /**
@@ -73,13 +129,13 @@ const fmt = (v) => {
  * @param {string} [cls=""] - Optional extra CSS classes for the icons.
  * @returns {string} HTML string containing the star icons.
  */
-const starsHtml = (rating = 0, cls = "") => {
-  // Ensure rating is within 0-5 and rounded to determine solid/regular stars
-  const r = Math.round(Math.max(0, Math.min(5, Number(rating) || 0)));
-  return Array.from({ length: 5 }, (_, i) =>
-    // Render a solid star if the index is less than the rounded rating
-    i < r ? `<i class="fa-solid fa-star ${cls} text-[#FFB21D]"></i>` : `<i class="fa-regular fa-star ${cls} text-[#FFB21D]"></i>`
-  ).join("");
+const starsHtml = (rating: number = 0, cls: string = ""): string => {
+  // Ensure rating is within 0-5 and rounded to determine solid/regular stars
+  const r = Math.round(Math.max(0, Math.min(5, Number(rating) || 0)));
+  return Array.from({ length: 5 }, (_, i) =>
+    // Render a solid star if the index is less than the rounded rating
+    i < r ? `<i class="fa-solid fa-star ${cls} text-[#FFB21D]"></i>` : `<i class="fa-regular fa-star ${cls} text-[#FFB21D]"></i>`
+  ).join("");
 };
 
 /**
@@ -89,11 +145,11 @@ const starsHtml = (rating = 0, cls = "") => {
  * @param {string} p - The potential asset path.
  * @returns {string} The resolved, absolute asset URL.
  */
-const assetUrl = (p) => {
-  if (!p) return "";
-  // Regex checks for absolute paths (starts with /), fully qualified URLs, or data URIs.
-  if (/^(https?:|data:|\/)/.test(p)) return p;
-  return resolve(p);
+const assetUrl = (p: string): string => {
+  if (!p) return "";
+  // Regex checks for absolute paths (starts with /), fully qualified URLs, or data URIs.
+  if (/^(https?:|data:|\/)/.test(p)) return p;
+  return resolve(p);
 };
 // ----------------------------------------------------------------------------- */
 
@@ -102,7 +158,7 @@ const assetUrl = (p) => {
  * Note: This uses .innerHTML = html for performance when rendering a full list refresh.
  * @param {Array<Object>|null} products - Optional list of products to render (e.g., filtered results).
  */
-export function renderTrendingProducts(products = null) {
+export function renderTrendingProducts(products: Product[] | null = null): void {
   // Use provided list or fallback to trendingProducts data
   const list = Array.isArray(products) ? products : (data.trendingProducts || []);
   const grid = document.getElementById('productGrid');
@@ -139,7 +195,7 @@ export function renderTrendingProducts(products = null) {
  * Uses .textContent = "" to clear safely, and htmlToFragment/appendChild for individual item rendering.
  * @param {Array<Object>|null} deals - Optional list of deals to render.
  */
-export function renderDailyDeals(deals = null) {
+export function renderDailyDeals(deals: Product[] | null = null): void {
   const list = Array.isArray(deals) ? deals : (data.deals || []);
   const grid = document.getElementById("dealGrid");
   if (!grid) return;
@@ -178,7 +234,7 @@ export function renderDailyDeals(deals = null) {
  * into the 'productsGrid' element.
  * @param {Array<Object>|null} products - Optional list of products to render.
  */
-export function renderFeaturedProducts(products = null) {
+export function renderFeaturedProducts(products: Product[] | null = null): void {
   const list = Array.isArray(products) ? products : (data.products2 || []);
   const grid = document.getElementById("productsGrid");
   if (!grid) return;
@@ -209,7 +265,7 @@ export function renderFeaturedProducts(products = null) {
  * Renders the new arrival products into the 'newArrivalsGrid' element.
  * @param {Array<Object>|null} products - Optional list of products to render.
  */
-export function renderLatestArrivals(products = null) {
+export function renderLatestArrivals(products: Product[] | null = null): void {
   const list = Array.isArray(products) ? products : (data.newArrivals || []);
   const grid = document.getElementById('newArrivalsGrid');
   if (!grid) return;
@@ -237,7 +293,7 @@ export function renderLatestArrivals(products = null) {
  * into the 'threeColumnGrid' element, reading structure from data.threeColumns.
  * @param {Array<Object>|null} dataOverride - Optional data override for the three columns.
  */
-export function renderTopRatedProducts(dataOverride = null) {
+export function renderTopRatedProducts(dataOverride: Product[] | null = null): void {
   const cols = Array.isArray(dataOverride) ? dataOverride : (data.threeColumns || []);
   const container = document.getElementById('threeColumnGrid');
   if (!container) return;
@@ -260,7 +316,7 @@ export function renderTopRatedProducts(dataOverride = null) {
  * Renders the blog posts into the 'blogGrid' element.
  * @param {Array<Object>|null} posts - Optional list of blog posts to render.
  */
-export function renderLatestBlogs(posts = null) {
+export function renderLatestBlogs(posts: BlogPost[] | null = null): void {
   const list = Array.isArray(posts) ? posts : (data.blogs || []);
   const container = document.getElementById('blogGrid');
   if (!container) return;
@@ -293,7 +349,7 @@ export function renderLatestBlogs(posts = null) {
  * Clears the container and appends content using htmlToFragment for safety and efficiency.
  * @param {Array<string>|null} images - Optional list of image filenames to render.
  */
-export function renderInstagramFeed(images = null) {
+export function renderInstagramFeed(images: InstagramPost[] | null = null): void {
   const list = Array.isArray(images) ? images : (data.instagram || []);
   const grid = document.getElementById('instagramGrid');
   if (!grid) return;

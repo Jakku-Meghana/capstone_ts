@@ -1,3 +1,42 @@
+// Type Definitions
+interface Product {
+  id: number;
+  name: string;
+  category: string;
+  price: number;
+  oldPrice?: number;
+  rating: number;
+  reviews: number;
+  img: string;
+  stock?: boolean;
+}
+
+interface BlogPost {
+  id: number;
+  title: string;
+  date: string;
+  categories: string[];
+  excerpt: string;
+  img: string;
+  link: string;
+}
+
+interface InstagramPost {
+  id: number;
+  img: string;
+  link: string;
+}
+
+interface DataStructure {
+  trendingProducts: Product[];
+  deals: Product[];
+  products2: Product[];
+  newArrivals: Product[];
+  threeColumns: Product[];
+  blogs: BlogPost[];
+  instagram: InstagramPost[];
+}
+
 // import "../css/tailwind.css";
 // import {
 //  renderTrendingProducts,
@@ -10,7 +49,7 @@
 //  initializeSubscriptionForm
 // } from "./components.js";
 // Simulated data for testing; in production, import from data.json
-const data = {
+const data: DataStructure = {
 	trendingProducts: [
 		{
 			id: 1,
@@ -110,12 +149,15 @@ const data = {
  * @param {number} [wait=300] - The delay in milliseconds.
  * @returns {function} The debounced function wrapper.
  */
-const debounce = (fn, wait = 300) => {
-  let t;
-  return (...args) => {
-    clearTimeout(t); // Clear the previous timer (reset the clock)
-    t = setTimeout(() => fn(...args), wait); // Set a new timer
-  };
+const debounce = <T extends (...args: any[]) => any>(
+  fn: T,
+  wait: number = 300
+): (...args: Parameters<T>) => void => {
+  let t: NodeJS.Timeout;
+  return (...args: Parameters<T>) => {
+    clearTimeout(t); // Clear the previous timer (reset the clock)
+    t = setTimeout(() => fn(...args), wait); // Set a new timer
+  };
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -137,8 +179,9 @@ document.addEventListener("DOMContentLoaded", () => {
      * Handles the product filtering logic based on the search query.
      * @param {Event} e - The input event object.
      */
-		const onSearch = (e) => {
-			const q = (e.target.value || "").trim().toLowerCase();
+		const onSearch = (e: Event): void => {
+			const target = e.target as HTMLInputElement;
+			const q = (target.value || "").trim().toLowerCase();
 
 			// If the query is empty, reset the product list to show all trending products.
 			if (!q) {
@@ -149,7 +192,7 @@ document.addEventListener("DOMContentLoaded", () => {
 			// Attempt to filter data if available; ignore silently otherwise.
 			try {
 				const src = (data && data.trendingProducts) ? data.trendingProducts : [];
-				const filtered = src.filter((p) => {
+				const filtered = src.filter((p: Product) => {
 					return (p.name + " " + (p.category || "")).toLowerCase().includes(q);
 				});
 				if (typeof renderTrendingProducts === 'function') renderTrendingProducts(filtered);
@@ -166,7 +209,7 @@ document.addEventListener("DOMContentLoaded", () => {
 // ------- AI Chat (mock) and helpers -------
 let chatTimer = null;
 
-const safeLog = (m) => {
+const safeLog = (m: any): void => {
 	try {
 		console.log(m);
 	} catch (err) {
@@ -174,15 +217,15 @@ const safeLog = (m) => {
 	}
 };
 
-const mockAIQuery = async (query) => {
+const mockAIQuery = async (query: string): Promise<string> => {
 	// simulate network latency and processing
 	await new Promise((res) => setTimeout(res, 900));
 	return `AI response for: ${query}`;
 };
 
-const handleChatSubmit = async () => {
-	const input = document.getElementById('chatInput');
-	const responseEl = document.getElementById('chatResponse');
+const handleChatSubmit = async (): Promise<void> => {
+	const input = document.getElementById('chatInput') as HTMLInputElement | null;
+	const responseEl = document.getElementById('chatResponse') as HTMLElement | null;
 	if (!input || !responseEl) return;
 	const q = (input.value || '').trim();
 	if (!q) {
@@ -199,11 +242,11 @@ const handleChatSubmit = async () => {
 	}
 };
 
-const attachChatEvents = () => {
-	const chatSubmit = document.getElementById('chatSubmit');
-	const chatClear = document.getElementById('chatClear');
-	const chatClose = document.getElementById('chatClose');
-	const chatInput = document.getElementById('chatInput');
+const attachChatEvents = (): void => {
+	const chatSubmit = document.getElementById('chatSubmit') as HTMLElement | null;
+	const chatClear = document.getElementById('chatClear') as HTMLElement | null;
+	const chatClose = document.getElementById('chatClose') as HTMLElement | null;
+	const chatInput = document.getElementById('chatInput') as HTMLInputElement | null;
 
 	if (chatSubmit) {
 		chatSubmit.addEventListener('click', () => {
@@ -213,22 +256,22 @@ const attachChatEvents = () => {
 
 	if (chatClear) {
 		chatClear.addEventListener('click', () => {
-			const r = document.getElementById('chatResponse');
+			const r = document.getElementById('chatResponse') as HTMLElement | null;
 			if (r) r.textContent = '';
-			const i = document.getElementById('chatInput');
+			const i = document.getElementById('chatInput') as HTMLInputElement | null;
 			if (i) i.value = '';
 		});
 	}
 
 	if (chatClose) {
 		chatClose.addEventListener('click', () => {
-			const box = document.getElementById('chatBox');
+			const box = document.getElementById('chatBox') as HTMLElement | null;
 			if (box) box.style.display = 'none';
 		});
 	}
 
 	if (chatInput) {
-		chatInput.addEventListener('keydown', (e) => {
+		chatInput.addEventListener('keydown', (e: KeyboardEvent) => {
 			if (e.key === 'Enter') {
 				e.preventDefault();
 				handleChatSubmit();
@@ -238,13 +281,13 @@ const attachChatEvents = () => {
 };
 
 // Add a simple subscribe form handler to satisfy tests directly
-const attachSubscribeHandler = () => {
-	const form = document.getElementById('subscribeForm');
+const attachSubscribeHandler = (): void => {
+	const form = document.getElementById('subscribeForm') as HTMLFormElement | null;
 	if (!form) return;
-	form.addEventListener('submit', (ev) => {
+	form.addEventListener('submit', (ev: Event) => {
 		ev.preventDefault();
-		const input = form.querySelector('input[name="email"]');
-		const msg = document.getElementById('subscribeMessage');
+		const input = form.querySelector('input[name="email"]') as HTMLInputElement | null;
+		const msg = document.getElementById('subscribeMessage') as HTMLElement | null;
 		if (input && input.value && msg) {
 			msg.textContent = 'Thank you for subscribing!';
 		}
@@ -265,12 +308,12 @@ document.addEventListener('DOMContentLoaded', () => {
 // export { safeLog };
 
 // Simulated API fetch for dynamic content (optional enhancement for future)
-const fetchApiData = async (endpoint) => {
+const fetchApiData = async (endpoint: string): Promise<any[]> => {
 	// Simulates fetching data from an API endpoint
 	// In production, replace with real fetch(endpoint)
 	try {
 		// Return cached data as a simulated API response
-		const dataMap = {
+		const dataMap: Record<string, any[]> = {
 			'/api/products': data.trendingProducts,
 			'/api/deals': data.deals,
 			'/api/blogs': data.blogs
